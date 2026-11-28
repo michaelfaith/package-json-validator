@@ -107,6 +107,7 @@ const config: ConfigObject[] = defineConfig(
     rules: {
       '@typescript-eslint/no-unsafe-assignment': 'off',
       'vitest/prefer-describe-function-title': 'error',
+      'vitest/require-top-level-describe': 'error',
     },
     settings: { vitest: { typecheck: true } },
   },
