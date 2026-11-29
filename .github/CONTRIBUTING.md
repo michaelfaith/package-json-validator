@@ -114,13 +114,16 @@ When maintainers read a comment, an issue, or a pull request from you, they want
 Grammar and spelling do not matter.
 What matters is real connection.
 
-- All comments, issues, and pull request descriptions should be written in your own voice
+- All comments, issues, and published pull request descriptions should be written in your own voice
 - We value clear, human communication over perfect grammar or spelling
 - Avoid copy-pasting AI-generated summaries that don't reflect your own understanding
 
 AI-generated summaries tend to be long-winded, dense, and often inaccurate.
 Simplicity is an art.
 The goal is not to sound impressive, but to communicate clearly.
+
+> [!NOTE]
+> It's ok for _Draft_ PR descriptions to be fully AI-generated, as long as it's rewritten to use our template and has a description in your own words by the time it's marked as ready for review.
 
 ### Never Let an Agent Think for You
 
