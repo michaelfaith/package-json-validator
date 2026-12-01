@@ -1,6 +1,6 @@
 {
   "name": "package-json-validator",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Tools to validate package.json files.",
   "keywords": [
     "lint",
@@ -83,7 +83,7 @@
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-yml": "3.10.1",
     "jiti": "2.7.0",
-    "knip": "6.49.0",
+    "knip": "6.48.0",
     "lint-staged": "17.6.2",
     "oxfmt": "0.80.0",
     "simple-git-hooks": "2.14.0",
