@@ -83,7 +83,7 @@
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-yml": "3.10.1",
     "jiti": "2.7.0",
-    "knip": "6.50.0",
+    "knip": "6.51.0",
     "lint-staged": "17.6.3",
     "oxfmt": "0.81.0",
     "simple-git-hooks": "2.14.0",
