@@ -64,7 +64,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
-    "@eslint/json": "2.1.1",
+    "@eslint/json": "2.1.2",
     "@eslint/markdown": "9.0.0",
     "@types/node": "26.6.11",
     "@types/npm-package-arg": "6.1.4",
