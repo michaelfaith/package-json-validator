@@ -90,6 +90,7 @@ jobs:
     steps:
       - uses: $/.github/actions/setup
       - run: pnpm knip
+      - run: pnpm knip --strict
 
   lint:
     name: Lint
