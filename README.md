@@ -10,7 +10,7 @@
 	<a href="#contributors" target="_blank"><img alt="All Contributors: 44" src="https://img.shields.io/github/all-contributors/michaelfaith/package-json-validator?style=flat-square&color=cba6f7" /></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 	<!-- prettier-ignore-end -->
-	<a href="https://codecov.io/gh/michaelfaith/package-json-validator" target="_blank"><img alt="Test Coverage" src="https://img.shields.io/codecov/c/github/michaelfaith/package-json-validator?label=test coverage" /></a>
+	<a href="https://codecov.io/gh/michaelfaith/package-json-validator" target="_blank"><img alt="Test coverage" src="https://img.shields.io/codecov/c/github/michaelfaith/package-json-validator?label=test%20coverage" /></a>
 </p>
 
 ## Usage
