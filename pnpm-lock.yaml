@@ -250,8 +250,8 @@ importers:
         specifier: 18.6.0
         version: 18.6.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-package-json:
-        specifier: 1.15.0
-        version: 1.15.0(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0))
+        specifier: 2.0.0-beta.0
+        version: 2.0.0-beta.0(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.0.2)
@@ -1492,15 +1492,12 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-fix-utils@0.4.4:
-    resolution: {integrity: sha512-9reP0fw++eZv0qs0ji8U1G9a+j8yWQW1RT8Wrlw32JlhQJDiweVX98kyDrJq6G7jdOLgKwmj0nPghyMadsOgHQ==}
+  eslint-fix-utils@0.5.0:
+    resolution: {integrity: sha512-q6IPE6GM1A7cUUvRPHcvES1XIrDdfE2p5IpdyeRBw6ekENx0Xx+/iZiPId6MFZZlEHKYKfGM4UOxZAMNSwzU7g==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
     peerDependencies:
       '@types/estree': '>=1'
       eslint: '>=8'
-    peerDependenciesMeta:
-      '@types/estree':
-        optional: true
 
   eslint-json-compat-utils@0.2.3:
     resolution: {integrity: sha512-RbBmDFyu7FqnjE8F0ZxPNzx5UaptdeS9Uu50r7A+D7s/+FCX+ybiyViYEgFUaFIFqSWJgZRTpL5d8Kanxxl2lQ==}
@@ -1548,12 +1545,12 @@ packages:
       typescript:
         optional: true
 
-  eslint-plugin-package-json@1.15.0:
-    resolution: {integrity: sha512-9ZSBk5oso2ikyris4HUZT+dyBUD9r3HlkaW83pOubB4rLPgos+NTTkoh1YC3rs7WP5x/vjGLEC4mficLO34QeQ==}
-    engines: {node: ^22.22.2 || >=24.15.0}
+  eslint-plugin-package-json@2.0.0-beta.0:
+    resolution: {integrity: sha512-vn4DNB21r++2qQk+SzxLbTnloezvud3/iwURRyt65hLSsOukckUfkMODJo7oJ550ynze5B6krwzcppVa6PARoQ==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26.13.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
-      eslint: '>=9.0.0'
+      eslint: '>=9.15.0'
     peerDependenciesMeta:
       '@eslint/json':
         optional: true
@@ -3450,11 +3447,10 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)
       semver: 7.8.6
 
-  eslint-fix-utils@0.4.4(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)):
+  eslint-fix-utils@0.5.0(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
-      eslint: 10.17.0(jiti@2.7.0)
-    optionalDependencies:
       '@types/estree': 1.0.11
+      eslint: 10.17.0(jiti@2.7.0)
 
   eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0))(jsonc-eslint-parser@3.3.2):
     dependencies:
@@ -3526,7 +3522,7 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  eslint-plugin-package-json@1.15.0(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-package-json@2.0.0-beta.0(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       '@altano/repository-tools': 2.1.3
       '@types/estree': 1.0.11
@@ -3534,7 +3530,7 @@ snapshots:
       detect-indent: 7.0.2
       detect-newline: 4.0.1
       eslint: 10.17.0(jiti@2.7.0)
-      eslint-fix-utils: 0.4.4(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0))
+      eslint-fix-utils: 0.5.0(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0))
       eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0))(jsonc-eslint-parser@3.3.2)
       jsonc-eslint-parser: 3.3.2
       package-json-scripts-portability: 0.0.4
