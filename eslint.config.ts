@@ -112,7 +112,7 @@ const config: ConfigObject[] = defineConfig(
     settings: { vitest: { typecheck: true } },
   },
   {
-    extends: [yml.configs['flat/standard'], yml.configs['flat/prettier']],
+    extends: [yml.configs.standard, yml.configs.prettier],
     files: ['**/*.{yml,yaml}'],
     rules: {
       'yml/file-extension': ['error', { extension: 'yml' }],
