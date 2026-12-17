@@ -4,7 +4,7 @@
 
 <p align="center">
 	<a href="https://github.com/michaelfaith/package-json-validator/blob/main/LICENSE.md" target="_blank"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-21bb42.svg" /></a>
-	<a href="https://npmx.dev/package/package-json-validator" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/package-json-validator" /></a>
+	<a href="https://npmx.dev/package/package-json-validator" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/package-json-validator?style=shieldsio" /></a>
 	<!-- prettier-ignore-start -->
 	<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 	<a href="#contributors" target="_blank"><img alt="All Contributors: 44" src="https://img.shields.io/github/all-contributors/michaelfaith/package-json-validator?style=flat-square&color=cba6f7" /></a>
