@@ -11,7 +11,7 @@ export const isPerson = (obj: unknown): obj is Person => {
   return typeof obj === 'object' && obj !== null && 'name' in obj;
 };
 
-function validatePerson(obj: Person | string): Result {
+const validatePerson = (obj: Person | string): Result => {
   let result = new Result();
   if (typeof obj == 'string') {
     // eslint-disable-next-line regexp/no-super-linear-backtracking, regexp/no-unused-capturing-group
@@ -56,7 +56,7 @@ function validatePerson(obj: Person | string): Result {
     result.addIssue('person field must be an object or a string');
   }
   return result;
-}
+};
 
 /**
  * Validate 'people' fields, which can be an object like this:
