@@ -45,7 +45,6 @@ const baseFields = {
   },
 };
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
 describe(validate, () => {
   test('Field formats', () => {
     expect(validate(getPackageJson({ bin: './path/to/program' })).errorMessages).toHaveLength(0);
