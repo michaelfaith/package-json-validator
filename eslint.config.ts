@@ -7,6 +7,7 @@ import jsonc from 'eslint-plugin-jsonc';
 import n from 'eslint-plugin-n';
 import packageJson from 'eslint-plugin-package-json';
 import perfectionist from 'eslint-plugin-perfectionist';
+import preferArrowFunctions from 'eslint-plugin-prefer-arrow-functions';
 import * as regexp from 'eslint-plugin-regexp';
 import yml from 'eslint-plugin-yml';
 import { type ConfigObject, defineConfig } from 'eslint/config';
@@ -26,6 +27,7 @@ const config: ConfigObject[] = defineConfig(
       eslint.configs.recommended,
       comments.recommended,
       n.configs['flat/recommended'],
+      preferArrowFunctions.configs.all,
       regexp.configs['flat/recommended'],
       tseslint.configs.strictTypeChecked,
       tseslint.configs.stylisticTypeChecked,
@@ -52,6 +54,9 @@ const config: ConfigObject[] = defineConfig(
       // incompatible with `isolatedDeclarations`
       '@typescript-eslint/no-inferrable-types': 'off',
       '@typescript-eslint/restrict-template-expressions': 'off',
+
+      // Redundant
+      'n/no-extraneous-import': 'off',
 
       // TODO: Eventually clean this up
       '@typescript-eslint/no-unsafe-member-access': 'off',
