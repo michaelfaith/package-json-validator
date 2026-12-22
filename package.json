@@ -74,7 +74,7 @@
     "eslint-plugin-jsdoc": "65.8.7",
     "eslint-plugin-jsonc": "3.4.2",
     "eslint-plugin-n": "18.6.0",
-    "eslint-plugin-package-json": "2.0.0-beta.3",
+    "eslint-plugin-package-json": "2.0.0-beta.4",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-prefer-arrow-functions": "4.0.0",
     "eslint-plugin-regexp": "3.3.3",
