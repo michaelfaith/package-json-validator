@@ -61,7 +61,7 @@
     "@arethetypeswrong/core": "0.18.5",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
-    "@eslint/markdown": "9.0.0",
+    "@eslint/markdown": "9.1.0",
     "@types/node": "26.6.12",
     "@types/npm-package-arg": "6.1.4",
     "@types/validate-npm-package-license": "3.0.3",
