@@ -8,7 +8,7 @@ const config: ViteUserConfig = defineConfig({
       include: ['src'],
       reporter: ['html', 'lcov', 'text'],
     },
-    exclude: ['dist', 'node_modules'],
+    exclude: ['.claude/worktrees', 'dist', 'node_modules'],
     setupFiles: ['console-fail-test/setup'],
   },
 });
