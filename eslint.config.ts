@@ -19,7 +19,15 @@ const JS_TS_FILES = [...JS_FILES, ...TS_FILES];
 
 const config: ConfigObject[] = defineConfig(
   {
-    ignores: ['**/*.snap', 'README.md/*.js', 'coverage', 'dist', 'node_modules', 'pnpm-lock.yaml'],
+    ignores: [
+      '**/*.snap',
+      '.claude/worktrees',
+      'README.md/*.js',
+      'coverage',
+      'dist',
+      'node_modules',
+      'pnpm-lock.yaml',
+    ],
   },
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   {
