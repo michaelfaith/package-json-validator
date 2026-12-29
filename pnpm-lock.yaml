@@ -232,8 +232,8 @@ importers:
         specifier: 1.6.29
         version: 1.6.29(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)(vitest@5.1.2)
       console-fail-test:
-        specifier: 0.11.0
-        version: 0.11.0
+        specifier: 0.11.1
+        version: 0.11.1
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)
@@ -1330,8 +1330,8 @@ packages:
     resolution: {integrity: sha512-bZMt5Mw4GgsMmnOZ5mHsHzyexC5JgzDbyMk5P0/RMqVPbK9sL+qOQyTGO95xCWQ8VhUzCbTdKkgcgGuofaVjuw==}
     engines: {node: '>= 12.0.0'}
 
-  console-fail-test@0.11.0:
-    resolution: {integrity: sha512-buEPh6uSGOQBON8PNytgex+oeuiosjsCpfghy9917jFZCNstiI51IO4eMP7APW3n4x/mjYrQ0aCubyjomgFnVw==}
+  console-fail-test@0.11.1:
+    resolution: {integrity: sha512-7Qpzl8SLbBPWLg377U3Z/FhooTdT9b6MW220cXYQzkjl44BJ+2oLIgh2NIsbfGWAH6DSC9GQGrtsummquhvu6g==}
     engines: {node: '>=20.19.0'}
 
   cross-spawn@7.1.2:
@@ -3257,7 +3257,7 @@ snapshots:
 
   comment-parser@1.4.11: {}
 
-  console-fail-test@0.11.0: {}
+  console-fail-test@0.11.1: {}
 
   cross-spawn@7.1.2:
     dependencies:
