@@ -61,6 +61,17 @@ Result object for a child (either a property in an object or an element of an ar
 
 The index of this property in relation to its parent's collection (properties or array elements).
 
+For array elements, this is the element's index in the array.
+For object properties, this isn't necessarily the property's position in the source, so use [`key`](#key-string--undefined) to identify the property instead:
+
+- In the granular `validate*` functions, it's the position in the parsed object. JavaScript orders integer-like keys first, and only keeps one of any repeated keys.
+- For the top-level properties in `validate`, it's the position in the validator's own list of known properties.
+
+#### key: string | undefined
+
+The name of this property, if the parent is an object.
+Not set for array elements.
+
 ### Issue
 
 #### message: string

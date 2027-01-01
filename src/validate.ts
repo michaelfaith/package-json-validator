@@ -158,7 +158,7 @@ export function validate(
     // This allows us to maintain the full structure of the validation results,
     // including which fields have which issues, and any nested child results for complex fields.
     const propertyResult = validate(parsedData[name]);
-    result.addChildResult(i, propertyResult);
+    result.addChildResult({ index: i, key: name }, propertyResult);
   }
 
   return result;

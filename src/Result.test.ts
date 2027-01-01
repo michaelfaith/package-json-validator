@@ -90,6 +90,21 @@ describe(Result, () => {
         expect(parent.errorMessages).toEqual(child.errorMessages);
       });
 
+      it.each([
+        ['a Result object', new Result(['child issue'])],
+        ['a string', 'child issue'],
+        ['an array of strings', ['child issue']],
+      ])('should set the index and key when adding a child Result with %s', (_, child) => {
+        const parent = new Result();
+
+        parent.addChildResult({ index: 2, key: 'email' }, child);
+
+        expect(parent.childResults).toHaveLength(1);
+        expect(parent.childResults[0].index).toBe(2);
+        expect(parent.childResults[0].key).toBe('email');
+        expect(parent.errorMessages).toEqual(['child issue']);
+      });
+
       it('should add a child Result with a ChildResult object', () => {
         const parent = new Result();
         const child = new ChildResult(13, ['child issue']);
@@ -170,6 +185,7 @@ describe(Result, () => {
         const childResult = new ChildResult(0);
 
         expect(childResult.index).toBe(0);
+        expect(childResult.key).toBeUndefined();
         expect(childResult.issues).toEqual([]);
         expect(childResult.errorMessages).toEqual([]);
         expect(childResult.childResults).toEqual([]);
@@ -211,6 +227,14 @@ describe(Result, () => {
           ...childResults[1].errorMessages,
         ]);
         expect(result.childResults).toEqual(childResults);
+      });
+
+      it('should create a ChildResult with an index and key', () => {
+        const childResult = new ChildResult({ index: 3, key: 'email' }, ['issue 1']);
+
+        expect(childResult.index).toBe(3);
+        expect(childResult.key).toBe('email');
+        expect(childResult.errorMessages).toEqual(['issue 1']);
       });
 
       it('should create a ChildResult with a Result object', () => {

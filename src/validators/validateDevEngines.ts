@@ -65,7 +65,7 @@ const validateDevEngineObject = (value: unknown): Result => {
           childResult.addIssue('the `version` property should not be empty');
         }
       }
-      result.addChildResult(i, childResult);
+      result.addChildResult({ index: i, key }, childResult);
     }
     if (!keys.includes('name')) {
       result.addIssue('missing required property `name` in devEngine object');
@@ -148,7 +148,7 @@ export const validateDevEngines = (value: unknown): Result => {
         ]);
       }
 
-      result.addChildResult(i, childResult);
+      result.addChildResult({ index: i, key }, childResult);
     }
   } else if (value === null) {
     result.addIssue('the value is `null`, but should be an `object`');

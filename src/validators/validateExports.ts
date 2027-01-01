@@ -29,7 +29,7 @@ const validateExportCondition = (obj: unknown, propertyName?: string, index?: nu
       if (key.trim() === '') {
         childResult.addIssue(`property ${i} has an empty key, but should be an export condition`);
       }
-      result.addChildResult(i, childResult);
+      result.addChildResult({ index: i, key }, childResult);
     }
   }
   // The value of this property is `null`, and this property is not the child of another

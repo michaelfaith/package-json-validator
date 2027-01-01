@@ -107,7 +107,7 @@ export const validateDependencies = (
       const isSpecString = typeof spec === 'string';
       const npaResult = isSpecString ? parseSpecWithNpa(spec) : undefined;
 
-      const childResult = new ChildResult(i);
+      const childResult = new ChildResult({ index: i, key: pkg });
       result.addChildResult(childResult);
 
       if (!packageFormat.test(pkg) && !(isSpecString && isUnpublished(npaResult, spec))) {
