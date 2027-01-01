@@ -148,6 +148,42 @@ describe(validatePeople, () => {
     expect(result.childResults[1].issues.length).toBe(1);
   });
 
+  describe.each(['name', 'email', 'url'])('when `%s` is not a string', (key) => {
+    it.each([
+      { value: null },
+      { value: 123 },
+      { value: 0 },
+      { value: true },
+      { value: false },
+      { value: {} },
+      { value: [] },
+    ])('should report an error for %j', ({ value }) => {
+      const person = { name: 'Barney Rubble', [key]: value };
+      const result = validatePeople(person);
+      expect(result.errorMessages).toEqual([`${key} should be a string`]);
+      expect(result.issues).toEqual([]);
+
+      const childResult = result.childResults[Object.keys(person).indexOf(key)];
+      expect(childResult.issues).toHaveLength(1);
+    });
+  });
+
+  it('should allow undefined email and url', () => {
+    const result = validatePeople({ email: undefined, name: 'Barney Rubble', url: undefined });
+    expect(result.errorMessages).toEqual([]);
+  });
+
+  it('should only report a missing name once when it is undefined', () => {
+    // @ts-expect-error - testing invalid input
+    const result = validatePeople({ name: undefined });
+    expect(result.errorMessages).toEqual(['person should have a name']);
+  });
+
+  it('should allow empty email and url', () => {
+    const result = validatePeople({ email: '', name: 'Barney Rubble', url: '' });
+    expect(result.errorMessages).toEqual([]);
+  });
+
   it('should report error when not a string or object', () => {
     // @ts-expect-error - testing invalid input
     const result = validatePeople(1234);

@@ -235,6 +235,7 @@ It takes the value, and validates it against the following criteria.
 
 - the property is either a string or an object
 - if it's an object, it should include a `name` field and, optionally, `email` and / or `url` fields.
+- the `name`, `email`, and `url` fields, if present, should be strings
 - if present, the `email` and `url` fields should be valid email and url, respectively.
 
 It returns a `Result` object (See [Result Types](#result-types)).
@@ -398,6 +399,7 @@ It takes the value, and validates it against the following criteria.
 
 - the property is an `Array` of objects
 - each object in the array should be a "person" object with at least a `name` and optionally `email` and `url`
+- the `name`, `email`, and `url` properties, if present, should be strings
 - the `email` and `url` properties, if present, should be valid email and URL formats.
 
 It returns a `Result` object (See [Result Types](#result-types)).
