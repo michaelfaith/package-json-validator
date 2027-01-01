@@ -34,21 +34,33 @@ const validatePerson = (obj: Person | string): Result => {
     if (typeof obj.name === 'undefined') {
       result.addIssue('person should have a name');
     }
-    const entries = Object.entries(obj) as [string, string][];
+    const entries = Object.entries(obj) as [string, unknown][];
     for (let i = 0; i < entries.length; i++) {
       const [key, value] = entries[i];
       const childResult = new ChildResult({ index: i, key });
-      if (key === 'name' && typeof value === 'string' && value.trim() === '') {
-        childResult.addIssue(`name should not be empty`);
+      if (key === 'name' || key === 'email' || key === 'url') {
+        if (typeof value === 'string') {
+          if (key === 'name' && value.trim() === '') {
+            childResult.addIssue(`name should not be empty`);
+          }
+          if (key === 'email' && value && !emailFormat.test(value)) {
+            childResult.addIssue(`email is not valid: ${value}`);
+          }
+          if (key === 'url' && value && !urlFormat.test(value)) {
+            childResult.addIssue(`url is not valid: ${value}`);
+          }
+        } else if (value !== undefined) {
+          // `undefined` is allowed, because that's how the missing parts of a
+          // person string are represented.
+          childResult.addIssue(`${key} should be a string`);
+        }
       }
-      if (key === 'email' && value && !emailFormat.test(value)) {
-        childResult.addIssue(`email is not valid: ${value}`);
-      }
-      if (key === 'url' && value && !urlFormat.test(value)) {
-        childResult.addIssue(`url is not valid: ${value}`);
-      }
-      if (key === 'web' && value && !urlFormat.test(value)) {
-        childResult.addIssue(`url is not valid: ${value}`);
+      if (key === 'web') {
+        // `web` isn't a documented person property, so its type isn't checked
+        const web = value as string;
+        if (web && !urlFormat.test(web)) {
+          childResult.addIssue(`url is not valid: ${web}`);
+        }
       }
       result.addChildResult(childResult);
     }
