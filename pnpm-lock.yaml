@@ -247,8 +247,8 @@ importers:
         specifier: 18.6.0
         version: 18.6.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-package-json:
-        specifier: 2.0.0-beta.7
-        version: 2.0.0-beta.7(eslint@10.17.0(jiti@2.7.0))
+        specifier: 2.0.0-beta.8
+        version: 2.0.0-beta.8(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)
@@ -1451,8 +1451,8 @@ packages:
       typescript:
         optional: true
 
-  eslint-plugin-package-json@2.0.0-beta.7:
-    resolution: {integrity: sha512-dMeKVtUJuUj1TGTaZuoFTnx3Tw6weaMfwlvYM+s4bNoDNK5wUOIC1W0KWmizzsVsMqzYchXt8OMfzaCht4bgtA==}
+  eslint-plugin-package-json@2.0.0-beta.8:
+    resolution: {integrity: sha512-I2DZgzq0qdosb+rrswzurL1BWnzdNGgS8dy+WKYzfIw2BRCrK+AO0+7h9r1zL3p+4Fve6jLy5V961o4AykKUzA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.13.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
@@ -3370,7 +3370,7 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  eslint-plugin-package-json@2.0.0-beta.7(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-package-json@2.0.0-beta.8(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       '@eslint/json': 2.1.2
       '@types/estree': 1.0.11
