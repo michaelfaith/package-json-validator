@@ -10,9 +10,9 @@ export const validateScripts = (obj: unknown): Result => {
   if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
     const entries = Object.entries(obj);
     for (let i = 0; i < entries.length; i++) {
-      const childResult = new ChildResult(i);
-
       const [key, value] = entries[i] as [string, unknown];
+      const childResult = new ChildResult({ index: i, key });
+
       const normalizedKey = key.trim();
       const propertyName = normalizedKey === '' ? String(i) : `"${normalizedKey}"`;
 

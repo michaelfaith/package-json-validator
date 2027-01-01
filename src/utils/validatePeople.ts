@@ -37,7 +37,7 @@ const validatePerson = (obj: Person | string): Result => {
     const entries = Object.entries(obj) as [string, string][];
     for (let i = 0; i < entries.length; i++) {
       const [key, value] = entries[i];
-      const childResult = new ChildResult(i);
+      const childResult = new ChildResult({ index: i, key });
       if (key === 'name' && typeof value === 'string' && value.trim() === '') {
         childResult.addIssue(`name should not be empty`);
       }

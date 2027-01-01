@@ -38,7 +38,7 @@ export const validateBugs = (value: unknown): Result => {
       } else {
         childResult.addIssue(`unexpected property "${key}". Only "email" and "url" are allowed`);
       }
-      result.addChildResult(i, childResult);
+      result.addChildResult({ index: i, key }, childResult);
     }
     if (!keys.includes('email') && !keys.includes('url')) {
       result.addIssue('the object should have at least one of these properties: email, url');

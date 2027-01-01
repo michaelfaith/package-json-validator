@@ -94,7 +94,7 @@ export const validatePublishConfig = (value: unknown): Result => {
         childResult = new Result();
       }
 
-      result.addChildResult(i, childResult);
+      result.addChildResult({ index: i, key }, childResult);
     }
   }
 

@@ -91,7 +91,7 @@ export const validateRepository = (obj: unknown): Result => {
     const seenProperties = new Set<string>();
     let propertyNumber = 0;
     for (const [key, value] of Object.entries(obj)) {
-      const childResult = new ChildResult(propertyNumber);
+      const childResult = new ChildResult({ index: propertyNumber, key });
       const normalizedKey = key.trim();
       const propertyName = normalizedKey === '' ? String(propertyNumber) : `"${normalizedKey}"`;
 

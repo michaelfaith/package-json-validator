@@ -26,7 +26,7 @@ export const validatePeerDependenciesMeta = (value: unknown): Result => {
 
     for (let i = 0; i < entries.length; i++) {
       const [pkg, pkgMeta] = entries[i];
-      const childResult = new ChildResult(i);
+      const childResult = new ChildResult({ index: i, key: pkg });
 
       if (!packageFormat.test(pkg)) {
         childResult.addIssue(`invalid package name: \`${pkg}\``);
@@ -43,7 +43,7 @@ export const validatePeerDependenciesMeta = (value: unknown): Result => {
 
         for (let j = 0; j < keys.length; j++) {
           const key = keys[j];
-          const grandChildResult = new ChildResult(j);
+          const grandChildResult = new ChildResult({ index: j, key });
           childResult.addChildResult(grandChildResult);
 
           if (key === 'optional') {

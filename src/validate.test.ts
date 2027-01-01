@@ -313,6 +313,13 @@ describe(validate, () => {
     expect(result.errorMessages).toEqual(['Missing required property: name']);
   });
 
+  it('should set the key of each child result to its property name', () => {
+    const result = validate({ version: 'nope', name: 'ok' });
+
+    expect(result.childResults.map((child) => child.key)).toEqual(['name', 'version']);
+    expect(result.childResults.find((child) => child.key === 'version')?.issues).toHaveLength(1);
+  });
+
   it('should include nested validation issues in errorMessages', () => {
     const json = getPackageJson({
       devDependencies: {

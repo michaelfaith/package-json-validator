@@ -35,7 +35,7 @@ const validateFundingObject = (value: Record<string, unknown>): Result => {
         childResult.addIssue('the `url` property should be a valid URL');
       }
     }
-    result.addChildResult(i, childResult);
+    result.addChildResult({ index: i, key }, childResult);
   }
   if (!keys.includes('type')) {
     result.addIssue('missing required property `type` in funding object');

@@ -20,7 +20,7 @@ export const validateBin = (obj: unknown): Result => {
   } else if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
     let propertyNumber = 0;
     for (const [key, value] of Object.entries(obj)) {
-      const childResult = new ChildResult(propertyNumber);
+      const childResult = new ChildResult({ index: propertyNumber, key });
       const normalizedKey = key.trim();
       const fieldName = normalizedKey === '' ? String(propertyNumber) : `"${normalizedKey}"`;
 

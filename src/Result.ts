@@ -4,6 +4,14 @@ export interface Issue {
   message: string;
 }
 
+/** Identifies which of its parent's properties or array elements a {@link ChildResult} is for */
+export interface ChildPosition {
+  /** The index of the child in relation to its siblings (either properties in an object, or elements in an array) */
+  index: number;
+  /** The name of the property, if the parent is an object */
+  key?: string;
+}
+
 /** Top-level result, returned from a validator function */
 export class Result {
   /** Equivalent of the previous return type, the full collection of error messages (including errors from child properties) */
@@ -50,30 +58,30 @@ export class Result {
 
   /**
    * Adds a new child result to this result, and adds the child's error messages to this result's `errorMessages`.
-   * @param index the index of this child in relation to its siblings (either properties in an object, or elements in an array)
+   * @param position the index of this child in relation to its siblings (either properties in an object, or elements in an array), or an object with the index and property key
    * @param child the child Result object, or a string or array of strings to be converted into a Result object
    */
-  addChildResult(index: number, child?: Result | string | string[]): void;
+  addChildResult(position: ChildPosition | number, child?: Result | string | string[]): void;
   public addChildResult(
-    indexOrChild: ChildResult | number,
+    positionOrChild: ChildPosition | ChildResult | number,
     child: Result | string | string[] = [],
   ): void {
     let newChild: ChildResult;
-    if (indexOrChild instanceof ChildResult) {
-      newChild = indexOrChild;
+    if (positionOrChild instanceof ChildResult) {
+      newChild = positionOrChild;
     } else {
       if (typeof child === 'string') {
-        const childResult = new ChildResult(indexOrChild);
+        const childResult = new ChildResult(positionOrChild);
         childResult.addIssue(child);
         newChild = childResult;
       } else if (Array.isArray(child)) {
-        const childResult = new ChildResult(indexOrChild);
+        const childResult = new ChildResult(positionOrChild);
         for (const issueString of child) {
           childResult.addIssue(issueString);
         }
         newChild = childResult;
       } else {
-        newChild = new ChildResult(indexOrChild, child);
+        newChild = new ChildResult(positionOrChild, child);
       }
     }
     this.#childResults.push(newChild);
@@ -113,29 +121,48 @@ export class Result {
 /** Result object for a child (either a property in an object or an element of an array) */
 export class ChildResult extends Result {
   #index: number;
-  /** The index of this property in relation to its parent's collection (properties or array elements) */
+
+  /**
+   * The index of this property in relation to its parent's collection (properties or array elements).
+   *
+   * For array elements, this is the element's index in the array.
+   * For object properties, this isn't necessarily the property's position in the source, so use `key` to identify the property instead:
+   * - In the granular `validate*` functions, it's the position in the parsed object.
+   * JavaScript orders integer-like keys first, and only keeps one of any repeated keys.
+   * - For the top-level properties in `validate`, it's the position in the validator's own list of known properties.
+   */
   get index(): number {
     return this.#index;
   }
 
+  #key: string | undefined;
+  /** The name of this property, if the parent is an object. Not set for array elements. */
+  get key(): string | undefined {
+    return this.#key;
+  }
+
   /**
-   * Given an index and all the parameters of `Result` constructor, this creates a new ChildResult object.
-   * @param index The index for this ChildResult.
+   * Given a position and all the parameters of `Result` constructor, this creates a new ChildResult object.
+   * @param position The index for this ChildResult, or an object with its index and property key.
    * @param issuesOrMessages the collection of issues from this property value
    * @param childResults results from child property values
    * @returns The new ChildResult object
    */
-  constructor(index: number, issuesOrMessages?: Issue[] | string[], childResults?: ChildResult[]);
+  constructor(
+    position: ChildPosition | number,
+    issuesOrMessages?: Issue[] | string[],
+    childResults?: ChildResult[],
+  );
 
   /**
-   * Given an index and all the parameters of `Result` constructor, this creates a new ChildResult object.
-   * @param index The index for this ChildResult.
+   * Given a position and a Result object, this creates a new ChildResult object.
+   * @param position The index for this ChildResult, or an object with its index and property key.
    * @param result The Result object to copy issues and childResults from
    * @returns The new ChildResult object
    */
-  constructor(index: number, result: Result);
+  constructor(position: ChildPosition | number, result: Result);
   constructor(
-    index: number,
+    position: ChildPosition | number,
     issuesOrMessagesOrResult: Issue[] | Result | string[] = [],
     childResults: ChildResult[] = [],
   ) {
@@ -144,6 +171,11 @@ export class ChildResult extends Result {
     } else {
       super(issuesOrMessagesOrResult, childResults);
     }
-    this.#index = index;
+    if (typeof position === 'number') {
+      this.#index = position;
+    } else {
+      this.#index = position.index;
+      this.#key = position.key;
+    }
   }
 }
