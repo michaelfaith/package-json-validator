@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.1.0](https://github.com/michaelfaith/package-json-validator/compare/v2.0.2...v2.1.0) (2027-01-01)
+
+
+### 🚀 Features
+
+* include the property key on child results when the parent is an object ([#1447](https://github.com/michaelfaith/package-json-validator/issues/1447)) ([313ed68](https://github.com/michaelfaith/package-json-validator/commit/313ed6823fb217715887359a8fcf654148c002e6))
+
+
+### 🩹 Bug Fixes
+
+* report non-string name, email, and url in people fields ([#1449](https://github.com/michaelfaith/package-json-validator/issues/1449)) ([e2b5662](https://github.com/michaelfaith/package-json-validator/commit/e2b5662001820cf62f2fac777bf2883e938c0a93))
+
 ## [2.0.2](https://github.com/michaelfaith/package-json-validator/compare/v2.0.1...v2.0.2) (2026-12-01)
 
 
